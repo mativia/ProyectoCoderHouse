@@ -1,15 +1,35 @@
 const btnCart = document.querySelector('.container-cart-icon');
-const containerCartProducts = document.querySelector(
-	'.container-cart-products'
-);
+const cartModal = document.getElementById('cart-modal');
+const cartModalClose = document.getElementById('cart-modal-close');
+const cartModalOverlay = document.querySelector('.cart-modal-overlay');
+const btnContinueShopping = document.getElementById('btn-continue-shopping');
 
+// Abrir modal del carrito
 btnCart.addEventListener('click', () => {
-	containerCartProducts.classList.toggle('hidden-cart');
+    cartModal.classList.add('active');
+    document.body.style.overflow = 'hidden'; // Prevenir scroll del body
+});
+
+// Cerrar modal del carrito
+function closeCartModal() {
+    cartModal.classList.remove('active');
+    document.body.style.overflow = 'auto'; // Restaurar scroll del body
+}
+
+cartModalClose.addEventListener('click', closeCartModal);
+cartModalOverlay.addEventListener('click', closeCartModal);
+btnContinueShopping.addEventListener('click', closeCartModal);
+
+// Cerrar con tecla Escape
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && cartModal.classList.contains('active')) {
+        closeCartModal();
+    }
 });
 
 /* ========================= */
 const cartInfo = document.querySelector('.cart-product');
-const rowProduct = document.querySelector('.row-product');
+const rowProduct = document.querySelector('.cart-modal .row-product');
 
 // Lista de todos los contenedores de productos
 const productsList = document.querySelector('.container-items');
@@ -22,13 +42,10 @@ if (savedCart) {
     allProducts = JSON.parse(savedCart);
 } 
 
-
-const valorTotal = document.querySelector('.total-pagar');
-
+const valorTotal = document.querySelector('.cart-modal .total-pagar');
 const countProducts = document.querySelector('#contador-productos');
-
-const cartEmpty = document.querySelector('.cart-empty');
-const cartTotal = document.querySelector('.cart-total');
+const cartEmpty = document.querySelector('.cart-modal .cart-empty');
+const cartTotal = document.querySelector('.cart-modal .cart-total');
 
 productsList.addEventListener('click', e => {
 	if (e.target.classList.contains('btn-add-cart')) {
@@ -259,8 +276,8 @@ function actualizarContadorResultados(cantidad, busqueda) {
         contador.innerHTML = `
             <p style="text-align: center; padding: 10px; background: #f8f9fa; border-radius: 10px; margin: 10px 0; color: #666;">
                 ${cantidad > 0 ? 
-                    `✅ Se encontraron <strong>${cantidad}</strong> producto${cantidad !== 1 ? 's' : ''} para "${busqueda}"` : 
-                    `❌ No se encontraron productos para "${busqueda}"`
+                    `Se encontraron <strong>${cantidad}</strong> producto${cantidad !== 1 ? 's' : ''} para "${busqueda}"` : 
+                    `No se encontraron productos para "${busqueda}"`
                 }
             </p>
         `;
@@ -312,11 +329,11 @@ document.getElementById("btn").addEventListener("click", function(){
 });
 
 document.getElementById("btn").addEventListener("mouseover", function(){
-    this.style.background = "#7f8c8d";
+    this.style.background = "linear-gradient(135deg, #5a67d8 0%, #667eea 100%)";
 });
 
 document.getElementById("btn").addEventListener("mouseout", function(){
-    this.style.background = "black";
+    this.style.background = "linear-gradient(135deg, #667eea 0%, #764ba2 100%)";
 });
 
 // Inicializar la página mostrando todos los productos
@@ -332,5 +349,5 @@ document.addEventListener('DOMContentLoaded', function() {
     // Mostrar todos los productos inicialmente
     mostrarResultados();
     
-    console.log('🎉 Tienda inicializada correctamente con búsqueda en tiempo real');
+    console.log('Tienda inicializada correctamente con búsqueda en tiempo real');
 });

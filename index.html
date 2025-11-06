@@ -7,19 +7,19 @@
 			name="viewport"
 			content="width=device-width, initial-scale=1.0"
 		/>
-		<title>
-			Tienda 
-		</title>
+		<title>Tienda Moderna - Encuentra todo lo que necesitas</title>
+		<meta name="description" content="Tienda online moderna con los mejores productos: Nike, tecnología, perfumes y más. Búsqueda en tiempo real y carrito inteligente.">
 		<link rel="stylesheet" href="styles.css" />
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
 	</head>
 		
 	<body>
 		<header>
-			<!-- <button id="btnLogo">LOGO</button> -->
-		<!-- 	<button style="background-color: pink;">
-				<img src="ruta-de-la-imagen.jpg" alt="Descripción de la imagen">
-			  </button> -->
-			<a href="#" class="button" id="btn">Inicio</a>
+			<div class="logo-section">
+				<a href="#" class="button" id="btn">Inicio</a>
+			</div>
 			<div class="container-icon">
 				<div class="container-cart-icon">
 					<svg
@@ -29,6 +29,7 @@
 						stroke-width="1.5"
 						stroke="currentColor"
 						class="icon-cart"
+						title="Ver carrito de compras"
 					>
 						<path
 							stroke-linecap="round"
@@ -40,45 +41,45 @@
 						<span id="contador-productos">0</span>
 					</div>
 				</div>
-
-				<div class="container-cart-products hidden-cart">
-					<div class="row-product hidden">
-						<div class="cart-product">
-							<div class="info-cart-product">
-								<span class="cantidad-producto-carrito">1</span>
-								<p class="titulo-producto-carrito">Zapatos Nike</p>
-								<span class="precio-producto-carrito">$80</span>
-							</div>
-							<svg
-								xmlns="http://www.w3.org/2000/svg"
-								fill="none"
-								viewBox="0 0 24 24"
-								stroke-width="1.5"
-								stroke="currentColor"
-								class="icon-close"
-							>
-								<path
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									d="M6 18L18 6M6 6l12 12"
-								/>
-							</svg>
-						</div>
-					</div>
-
-					<div class="cart-total hidden">
-						<h3>Total:</h3>
-						<span class="total-pagar">$200</span>
-					</div>
-					<p class="cart-empty">El carrito está vacío</p>
-				</div>
 			</div>
 			
 		</header>
+
+		<!-- Modal del Carrito -->
+		<div class="cart-modal" id="cart-modal">
+			<div class="cart-modal-overlay"></div>
+			<div class="cart-modal-content">
+				<div class="cart-modal-header">
+					<h2>Tu Carrito de Compras</h2>
+					<button class="cart-modal-close" id="cart-modal-close">
+						<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+						</svg>
+					</button>
+				</div>
+				
+				<div class="cart-modal-body">
+					<div class="row-product">
+						<!-- Los productos se insertarán aquí dinámicamente -->
+					</div>
+					
+					<div class="cart-empty">El carrito está vacío</div>
+				</div>
+				
+				<div class="cart-modal-footer">
+					<div class="cart-total">
+						<h3>Total: <span class="total-pagar">$0</span></h3>
+					</div>
+					<div class="cart-actions">
+						<button class="btn-continue-shopping" id="btn-continue-shopping">Seguir Comprando</button>
+						<button class="btn-checkout">Finalizar Compra</button>
+					</div>
+				</div>
+			</div>
+		</div>
 		<div class="container-search" id = "search-box" role="search">
 			<!-- buscador -->
 			<form onsubmit="event.preventDefault();">
-				<label for="busqueda">🔍 Buscar:</label>
 				<input type="text" id="busqueda" name="busqueda" placeholder="Buscar productos... (ej: Nike, reloj, perfume)">
 				<button type="submit">
 					Buscar
@@ -152,6 +153,33 @@
 				</div>
 			</div>
 		</div>
+		
+		<footer class="footer">
+			<div class="footer-content">
+				<div class="footer-section">
+					<h3>Tienda Moderna</h3>
+					<p>Tu destino para productos de calidad con la mejor experiencia de compra online.</p>
+				</div>
+				<div class="footer-section">
+					<h4>Productos</h4>
+					<ul>
+						<li>Calzado Deportivo</li>
+						<li>Tecnología</li>
+						<li>Relojes</li>
+						<li>Perfumería</li>
+					</ul>
+				</div>
+				<div class="footer-section">
+					<h4>Contacto</h4>
+					<p>info@tiendamoderna.com</p>
+					<p>+1 (555) 123-4567</p>
+				</div>
+			</div>
+			<div class="footer-bottom">
+				<p>&copy; 2023 Tienda Moderna. Hecho con amor para CoderHouse</p>
+			</div>
+		</footer>
+		
 		<script src="index.js"></script>
 	</body>
 </html>
