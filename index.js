@@ -16,7 +16,11 @@ const productsList = document.querySelector('.container-items');
 
 // Variable de arreglos de Productos
 let allProducts = [];
-allProducts = JSON.parse(localStorage.getItem('carrito')); 
+// Verificar si hay productos guardados en localStorage
+const savedCart = localStorage.getItem('carrito');
+if (savedCart) {
+    allProducts = JSON.parse(savedCart);
+} 
 
 
 const valorTotal = document.querySelector('.total-pagar');
@@ -129,109 +133,139 @@ const showHTML = () => {
 };
 
 //arreglo de todos los productos
+let productos = [];
 
-/* var productoss = [
-	{
-	  nombre: "Zapatos Nike",
-	  descripcion: "Zapatillas deportivas nike ideal para correr",
-	  precio: 80.00
-	},
-	{
-	  nombre: "Audifonos",
-	  descripcion: "Audifonos de alta calidad, especial apra hacer deportes",
-	  precio: 20.00
-	},
-	{
-	  nombre: "Reloj",
-	  descripcion: "Reloj Simple blanco",
-	  precio: 50.00
-	},
-	{
-		nombre: "Smartwatch",
-		descripcion: "Reloj Smart para vincular con tu celular y poder disfrutar de la multimedia mientras realizas actividades deportivas",
-		precio: 90.00
-	},
-	{
-		nombre: "Perfume",
-		descripcion: "Perfume coco noil channel, para salir y que nadie se resista",
-		precio: 50.00
-	},
-	
-  ]; */
-
- let productoss;
-
- fetch('productos.json')
- .then(response => response.json())
- .then(data => {
-   productoss = data.productoss;
-   console.log(productoss); // Verificar que se hayan cargado los datos
- })
- .catch(error => console.error(error));
+// Cargar productos desde JSON
+fetch('productos.json')
+.then(response => {
+    if (!response.ok) {
+        throw new Error('Error al cargar productos');
+    }
+    return response.json();
+})
+.then(data => {
+    productos = data.productoss;
+    console.log('Productos cargados:', productos);
+})
+.catch(error => {
+    console.error('Error al cargar productos:', error);
+    // Productos de respaldo en caso de error
+    productos = [
+        {
+            nombre: "Zapatos Nike",
+            descripcion: "Zapatillas deportivas nike ideal para correr",
+            precio: 80.00,
+            disponible: true
+        },
+        {
+            nombre: "Audifonos",
+            descripcion: "Audifonos de alta calidad, especial para hacer deportes",
+            precio: 20.00,
+            disponible: true
+        },
+        {
+            nombre: "Reloj",
+            descripcion: "Reloj Simple blanco",
+            precio: 50.00,
+            disponible: true
+        },
+        {
+            nombre: "Smartwatch",
+            descripcion: "Reloj Smart para vincular con tu celular y poder disfrutar de la multimedia mientras realizas actividades deportivas",
+            precio: 90.00,
+            disponible: true
+        },
+        {
+            nombre: "Perfume",
+            descripcion: "Perfume coco noil channel, para salir y que nadie se resista",
+            precio: 50.00,
+            disponible: true
+        }
+    ];
+});
 
 //Buscador
+function buscarProductos(busqueda) {
+    if (!busqueda.trim()) {
+        return []; // Si la búsqueda está vacía, no devolver nada
+    }
+    
+    var resultados = [];
+    
+    for (var i = 0; i < productos.length; i++) {
+        if (productos[i].nombre.toLowerCase().includes(busqueda.toLowerCase()) ||
+            productos[i].descripcion.toLowerCase().includes(busqueda.toLowerCase())) {
+            resultados.push(productos[i]);
+        }
+    }
+    
+    return resultados;
+}
 
-  function buscarProductos(busqueda) {
-	var resultados = [];
-  
-	for (var i = 0; i < productoss.length; i++) {
-	  if (productoss[i].nombre.toLowerCase().includes(busqueda.toLowerCase())) {
-		resultados.push(productoss[i]);
-	  }
-	}
-  
-	return resultados;
-  }
 
-
-  function mostrarResultados() {
-	
-	var busqueda = document.getElementById("busqueda").value;
-	var resultados = buscarProductos(busqueda);
-  
-	var item_1 = document.getElementById("item-1");
-	var item_2 = document.getElementById("item-2");
-	var item_3 = document.getElementById("item-3");
-	var item_4 = document.getElementById("item-4");
-	var item_5 = document.getElementById("item-5");
-
-	item_1.style.display = "grid";
-	item_2.style.display = "grid";
-	item_3.style.display = "grid";
-	item_4.style.display = "grid";
-	item_5.style.display = "grid";
-	
-	for (var i = 0; i < resultados.length; i++) {
-		if (resultados[i].nombre != "Zapatos Nike"){
-			item_1.style.display = "none";}
-		if (resultados[i].nombre != "Audifonos"){
-			item_2.style.display = "none";}
-		if (resultados[i].nombre != "Reloj"){
-			item_3.style.display = "none";}
-		if (resultados[i].nombre != "Smartwatch"){
-			item_4.style.display = "none";}
-		if (resultados[i].nombre != "Perfume"){
-			item_5.style.display = "none";}
-		}
-	}
+function mostrarResultados() {
+    var busqueda = document.getElementById("busqueda").value;
+    var resultados = buscarProductos(busqueda);
+    
+    // Obtener todos los elementos de productos
+    var items = [
+        { elemento: document.getElementById("item-1"), nombre: "Zapatos Nike" },
+        { elemento: document.getElementById("item-2"), nombre: "Audifonos" },
+        { elemento: document.getElementById("item-3"), nombre: "Reloj" },
+        { elemento: document.getElementById("item-4"), nombre: "Smartwatch" },
+        { elemento: document.getElementById("item-5"), nombre: "Perfume" }
+    ];
+    
+    // Si no hay búsqueda, mostrar todos los productos
+    if (!busqueda.trim()) {
+        items.forEach(item => {
+            item.elemento.style.display = "grid";
+        });
+        return;
+    }
+    
+    // Ocultar todos los productos primero
+    items.forEach(item => {
+        item.elemento.style.display = "none";
+    });
+    
+    // Mostrar solo los productos que coinciden con la búsqueda
+    resultados.forEach(resultado => {
+        var itemEncontrado = items.find(item => item.nombre === resultado.nombre);
+        if (itemEncontrado) {
+            itemEncontrado.elemento.style.display = "grid";
+        }
+    });
+    
+    // Si no hay resultados, se puede mostrar un mensaje
+    if (resultados.length === 0 && busqueda.trim()) {
+        console.log("No se encontraron productos que coincidan con la búsqueda");
+    }
+}
 
 	
 	
 	
 //boton de inicio
+document.getElementById("btn").addEventListener("click", function(){
+    // Limpiar la búsqueda y mostrar todos los productos
+    document.getElementById("busqueda").value = "";
+    mostrarResultados(); // Esto mostrará todos los productos
+});
 
-	document.getElementById("btn").addEventListener("click", function(){
-		location.reload();
-		
-		});
+document.getElementById("btn").addEventListener("mouseover", function(){
+    this.style.background = "#7f8c8d";
+});
 
-		
-	document.getElementById("btn").addEventListener("mouseover", function(){
-		this.style.background = "#7f8c8d";
-		
-		});
+document.getElementById("btn").addEventListener("mouseout", function(){
+    this.style.background = "black";
+});
 
-	document.getElementById("btn").addEventListener("mouseout", function(){
-		this.style.background = "black";
-		
-		});
+// Inicializar la página mostrando todos los productos
+document.addEventListener('DOMContentLoaded', function() {
+    // Mostrar el carrito si hay productos guardados
+    if (allProducts && allProducts.length > 0) {
+        showHTML();
+    }
+    mostrarResultados();
+});

@@ -7,11 +7,10 @@
 			name="viewport"
 			content="width=device-width, initial-scale=1.0"
 		/>
-		<title >
+		<title>
 			Tienda 
 		</title>
 		<link rel="stylesheet" href="styles.css" />
-		<script src="productos.json"></script>
 	</head>
 		
 	<body>
@@ -78,10 +77,10 @@
 		</header>
 		<div class="container-search" id = "search-box" role="search">
 			<!-- buscador -->
-			<form>
+			<form onsubmit="event.preventDefault(); mostrarResultados();">
 				<label for="busqueda">Buscar:</label>
-				<input type="text" id="busqueda" name="busqueda">
-				<button type="button" onclick="mostrarResultados()">Buscar
+				<input type="text" id="busqueda" name="busqueda" placeholder="Buscar productos...">
+				<button type="submit">Buscar
 					<i class="fa fa-envelope"></i> 
 				</button>
 			</form>
