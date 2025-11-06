@@ -157,14 +157,17 @@ header{
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
+    transition: all 0.3s ease;
 }
 
 .item{
     border-radius: 10px;
+    transition: all 0.3s ease;
 }
 
 .item:hover{
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.20);
+    transform: translateY(-5px);
 }
 
 .item img{
@@ -203,12 +206,22 @@ header{
     color: #fff;
     padding: 15px 10px;
     cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.info-product button:hover{
+    background-color: #333;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
 }
 
 .cart-empty{
     padding: 20px;
     text-align: center;
 }
+
 .hidden{
     display: none;
 }
@@ -217,9 +230,167 @@ header{
     display: none;
 }
 
+/* Estilos para contador de resultados */
+.search-results-counter {
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive para productos */
+@media (max-width: 1024px) {
+    .container-items {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .container-items {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}
+
 /*Search*/
 #search-box{
-    display: grid;
-    text-align: center;
-    padding: 50px;
-}   
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border-radius: 15px;
+    margin: 20px 0;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+#search-box form {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    padding: 15px 25px;
+    border-radius: 50px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+#search-box form:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    border-color: #e0e0e0;
+}
+
+#search-box form:focus-within {
+    border-color: #007bff;
+    box-shadow: 0 8px 30px rgba(0, 123, 255, 0.2);
+}
+
+#search-box label {
+    font-weight: 600;
+    color: #333;
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+#busqueda {
+    border: none;
+    outline: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 25px;
+    background: #f8f9fa;
+    min-width: 300px;
+    transition: all 0.3s ease;
+    color: #333;
+}
+
+#busqueda:focus {
+    background: white;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+#busqueda::placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+#search-box button {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#search-box button:hover {
+    background: linear-gradient(135deg, #0056b3 0%, #004085 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4);
+}
+
+#search-box button:active {
+    transform: translateY(0);
+}
+
+/* Icono de búsqueda */
+#search-box button i {
+    font-size: 14px;
+}
+
+/* Responsive para móviles */
+@media (max-width: 768px) {
+    #search-box {
+        padding: 20px 10px;
+    }
+    
+    #search-box form {
+        flex-direction: column;
+        gap: 10px;
+        padding: 20px;
+        border-radius: 20px;
+    }
+    
+    #busqueda {
+        min-width: 250px;
+        width: 100%;
+    }
+    
+    #search-box button {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Animación para resultados */
+.search-animation {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

@@ -220,6 +220,7 @@ function mostrarResultados() {
     if (!busqueda.trim()) {
         items.forEach(item => {
             item.elemento.style.display = "grid";
+            item.elemento.classList.add('search-animation');
         });
         return;
     }
@@ -227,6 +228,7 @@ function mostrarResultados() {
     // Ocultar todos los productos primero
     items.forEach(item => {
         item.elemento.style.display = "none";
+        item.elemento.classList.remove('search-animation');
     });
     
     // Mostrar solo los productos que coinciden con la búsqueda
@@ -234,13 +236,69 @@ function mostrarResultados() {
         var itemEncontrado = items.find(item => item.nombre === resultado.nombre);
         if (itemEncontrado) {
             itemEncontrado.elemento.style.display = "grid";
+            itemEncontrado.elemento.classList.add('search-animation');
         }
     });
     
-    // Si no hay resultados, se puede mostrar un mensaje
-    if (resultados.length === 0 && busqueda.trim()) {
-        console.log("No se encontraron productos que coincidan con la búsqueda");
+    // Actualizar contador de resultados
+    actualizarContadorResultados(resultados.length, busqueda.trim());
+}
+
+// Función para mostrar contador de resultados
+function actualizarContadorResultados(cantidad, busqueda) {
+    // Eliminar contador anterior si existe
+    const contadorAnterior = document.querySelector('.search-results-counter');
+    if (contadorAnterior) {
+        contadorAnterior.remove();
     }
+    
+    // Solo mostrar contador si hay búsqueda activa
+    if (busqueda) {
+        const contador = document.createElement('div');
+        contador.className = 'search-results-counter';
+        contador.innerHTML = `
+            <p style="text-align: center; padding: 10px; background: #f8f9fa; border-radius: 10px; margin: 10px 0; color: #666;">
+                ${cantidad > 0 ? 
+                    `✅ Se encontraron <strong>${cantidad}</strong> producto${cantidad !== 1 ? 's' : ''} para "${busqueda}"` : 
+                    `❌ No se encontraron productos para "${busqueda}"`
+                }
+            </p>
+        `;
+        
+        const contenedorProductos = document.querySelector('.container-items');
+        contenedorProductos.parentNode.insertBefore(contador, contenedorProductos);
+    }
+}
+
+// Configurar búsqueda en tiempo real
+function configurarBusquedaEnTiempoReal() {
+    const inputBusqueda = document.getElementById("busqueda");
+    let timeoutId;
+    
+    // Búsqueda mientras se escribe (con debounce para mejor rendimiento)
+    inputBusqueda.addEventListener('input', function() {
+        clearTimeout(timeoutId);
+        timeoutId = setTimeout(() => {
+            mostrarResultados();
+        }, 300); // Espera 300ms después de que el usuario deje de escribir
+    });
+    
+    // Búsqueda inmediata al presionar Enter
+    inputBusqueda.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            clearTimeout(timeoutId);
+            mostrarResultados();
+        }
+    });
+    
+    // Limpiar búsqueda con Escape
+    inputBusqueda.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            this.value = '';
+            mostrarResultados();
+            this.blur(); // Quitar el foco del input
+        }
+    });
 }
 
 	
@@ -267,5 +325,12 @@ document.addEventListener('DOMContentLoaded', function() {
     if (allProducts && allProducts.length > 0) {
         showHTML();
     }
+    
+    // Configurar la búsqueda en tiempo real
+    configurarBusquedaEnTiempoReal();
+    
+    // Mostrar todos los productos inicialmente
     mostrarResultados();
+    
+    console.log('🎉 Tienda inicializada correctamente con búsqueda en tiempo real');
 });
